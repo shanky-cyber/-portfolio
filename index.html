@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" class="snap-y snap-mandatory overflow-x-hidden"
+  style="scroll-snap-type:y mandatory;overflow-y:scroll;scroll-behavior:smooth;">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shashank Tiwari - Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+
+  <script>window.Motion = window.Motion || window.framerMotion || window.FramerMotion;</script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+      font-size: clamp(14px, 1.5vw, 16px);
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      margin: 0;
+      font-family: 'Barlow', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+
+      #cursor-dot,
+      #cursor-ring {
+        display: none !important;
+      }
+
+      * {
+        cursor: auto !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      html {
+        scroll-snap-type: none !important;
+      }
+
+      #musicBtn {
+        bottom: 16px !important;
+        right: 16px !important;
+        width: 40px !important;
+        height: 40px !important;
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-heading {
+      font-family: 'Instrument Serif', serif;
+    }
+
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.01);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .liquid-glass-strong {
+      backdrop-filter: blur(50px);
+      box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .liquid-glass-strong::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.2) 80%, rgba(255, 255, 255, 0.5) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .snap-section {
+      scroll-snap-align: start;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Custom Cursor */
+    #cursor-dot,
+    #cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    #cursor-dot {
+      width: 7px;
+      height: 7px;
+      background: #c9a85c;
+      border-radius: 50%;
+    }
+
+    #cursor-ring {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(201, 168, 92, 0.5);
+      border-radius: 50%;
+      transition: width 0.13s ease-out, height 0.13s ease-out;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.03;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { amber: { 400: '#fbbf24', 500: '#f59e0b', accent: '#c9a85c' } },
+          fontFamily: { heading: ['"Instrument Serif"', 'serif'], body: ['Barlow', 'sans-serif'] },
+          borderRadius: { DEFAULT: "9999px" }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="noise-overlay"></div>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    const { motion, useScroll, useTransform, useAnimation, useInView } = Motion;
+
+    // Cursor Logic
+    document.addEventListener("mousemove", (e) => {
+      const dot = document.getElementById("cursor-dot");
+      const ring = document.getElementById("cursor-ring");
+      if (dot && ring) {
+        dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+        // Simple lerp effect handled via css transition on width/height but position updates instantly
+        // To properly lerp position we would need rAF, but this gives a decent effect
+        ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      }
+    });
+
+    // FadingVideo Component
+    const FadingVideo = ({ src, className, style }) => {
+      const videoRef = useRef(null);
+      const fadingOutRef = useRef(false);
+      const rAFRef = useRef(null);
+      const FADE_MS = 500;
+      const FADE_OUT_LEAD = 0.55;
+
+      const fadeTo = (targetOpacity, startOpacity = Number(videoRef.current?.style.opacity || 0)) => {
+        let startTime = performance.now();
+        const animate = (currentTime) => {
+          let elapsed = currentTime - startTime;
+          let progress = Math.min(elapsed / FADE_MS, 1);
+          if (videoRef.current) {
+            videoRef.current.style.opacity = startOpacity + (targetOpacity - startOpacity) * progress;
+          }
+          if (progress < 1) {
+            rAFRef.current = requestAnimationFrame(animate);
+          }
+        };
+        if (rAFRef.current) cancelAnimationFrame(rAFRef.current);
+        rAFRef.current = requestAnimationFrame(animate);
+      };
+
+      useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+
+        const handleLoadedData = () => {
+          video.style.opacity = 0;
+          video.play().catch(() => { });
+          fadeTo(1);
+        };
+
+        const handleTimeUpdate = () => {
+          if (!fadingOutRef.current && video.duration - video.currentTime <= FADE_OUT_LEAD && video.currentTime > 0) {
+            fadingOutRef.current = true;
+            fadeTo(0);
+          }
+        };
+
+        const handleEnded = () => {
+          video.style.opacity = 0;
+          setTimeout(() => {
+            video.currentTime = 0;
+            video.play().catch(() => { });
+            fadingOutRef.current = false;
+            fadeTo(1);
+          }, 100);
+        };
+
+        video.addEventListener("loadeddata", handleLoadedData);
+        video.addEventListener("timeupdate", handleTimeUpdate);
+        video.addEventListener("ended", handleEnded);
+        if (video.readyState >= 2) handleLoadedData();
+
+        return () => {
+          video.removeEventListener("loadeddata", handleLoadedData);
+          video.removeEventListener("timeupdate", handleTimeUpdate);
+          video.removeEventListener("ended", handleEnded);
+          if (rAFRef.current) cancelAnimationFrame(rAFRef.current);
+        };
+      }, []);
+
+      return <video ref={videoRef} src={src} className={className} style={{ ...style, opacity: 0 }} autoPlay muted playsInline preload="metadata" />;
+    };
+
+    // BlurText Component
+    const BlurText = ({ text, className, delayOffset = 0 }) => {
+      const words = text.split(" ");
+      return (
+        <p className={`flex flex-wrap justify-center gap-y-2 ${className}`}>
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={{ filter: 'blur(4px)', opacity: 0, y: 50 }}
+              whileInView={{ filter: ['blur(4px)', 'blur(2px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6, times: [0, 0.5, 1], ease: "easeOut", delay: delayOffset + (i * 0.08) }}
+              className="inline-block mr-[0.28em]"
+            >
+              {word}
+            </motion.span>
+          ))}
+        </p>
+      );
+    };
+
+    // Navbar
+    const Navbar = () => {
+      const [isScrolled, setIsScrolled] = useState(false);
+      const [isOpen, setIsOpen] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setIsScrolled(window.scrollY > 60);
+        };
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const handleNavClick = (e, id) => {
+        e.preventDefault();
+        setIsOpen(false);
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      const navLinks = [
+        { label: 'Home', id: 'section1' },
+        { label: 'About', id: 'section2' },
+        { label: 'Skills', id: 'section3' },
+        { label: 'Education', id: 'education' },
+        { label: 'Contact', id: 'contact' }
+      ];
+
+      return (
+        <>
+          <style>{`
+            .nav-pill::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              border-radius: inherit;
+              padding: 1.4px;
+              background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+              -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+              -webkit-mask-composite: xor;
+              mask-composite: exclude;
+              pointer-events: none;
+            }
+          `}</style>
+
+          <motion.nav
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            style={{
+              transition: 'all 0.4s ease',
+              padding: isScrolled ? '8px 32px' : '0 32px',
+              backgroundColor: isScrolled ? 'rgba(0,0,0,0.6)' : 'transparent',
+              backdropFilter: isScrolled ? 'blur(20px)' : 'none',
+              WebkitBackdropFilter: isScrolled ? 'blur(20px)' : 'none',
+            }}
+            className="fixed top-[16px] left-0 right-0 w-full z-50 flex justify-between items-center pointer-events-auto"
+          >
+            {/* LEFT: Logo circle */}
+            <div
+              className="flex items-center justify-center shrink-0 text-white bg-transparent"
+              style={{ width: '48px', height: '48px', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.2)', fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: '16px' }}
+            >
+              s
+            </div>
+
+            {/* CENTER: liquid-glass pill (desktop only) */}
+            <div
+              className="nav-pill hidden min-[860px]:flex items-center relative"
+              style={{
+                gap: '0',
+                padding: '6px 6px',
+                borderRadius: '9999px',
+                background: 'rgba(255,255,255,0.01)',
+                backdropFilter: 'blur(4px)',
+                WebkitBackdropFilter: 'blur(4px)',
+                boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.1)',
+                border: 'none',
+              }}
+            >
+              {navLinks.map((link, index) => (
+                <a
+                  key={`nav-${index}`}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className="px-3 py-2 text-sm text-white/90 hover:text-white transition-colors cursor-pointer"
+                  style={{ fontFamily: 'Barlow, sans-serif' }}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="mailto:shashanktiwari028@gmail.com"
+                className="bg-white text-black cursor-pointer rounded-full"
+                style={{ padding: '8px 18px', fontSize: '13px', fontWeight: '500', whiteSpace: 'nowrap' }}
+              >
+                Hire Me ↗
+              </a>
+            </div>
+
+            {/* CENTER: Hamburger (mobile only) */}
+            <button
+              className="min-[860px]:hidden flex flex-col items-center justify-center gap-[6px] w-[24px] cursor-pointer"
+              onClick={() => setIsOpen(true)}
+              aria-label="Menu"
+            >
+              <div className="w-[24px] h-[2px] bg-white rounded-full"></div>
+              <div className="w-[24px] h-[2px] bg-white rounded-full"></div>
+              <div className="w-[24px] h-[2px] bg-white rounded-full"></div>
+            </button>
+
+            {/* RIGHT: invisible spacer (desktop only) */}
+            <div className="hidden min-[860px]:block shrink-0" style={{ width: '48px', height: '48px' }}></div>
+
+            {/* RIGHT: Hire Me button (mobile only) */}
+            <a
+              href="mailto:shashanktiwari028@gmail.com"
+              className="min-[860px]:hidden bg-white text-black cursor-pointer rounded-full shrink-0"
+              style={{ padding: '8px 18px', fontSize: '13px', fontWeight: '500', whiteSpace: 'nowrap' }}
+            >
+              Hire Me ↗
+            </a>
+          </motion.nav>
+
+          {/* Fullscreen menu */}
+          {isOpen && (
+            <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center" style={{ background: 'rgba(0,0,0,0.96)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', gap: '32px' }}>
+              <button
+                className="absolute text-white flex items-center justify-center cursor-pointer"
+                style={{ top: '24px', right: '24px', fontSize: '24px', background: 'transparent', border: 'none' }}
+                onClick={() => setIsOpen(false)}
+              >
+                ✕
+              </button>
+
+              {navLinks.map((link, i) => (
+                <a
+                  key={`overlay-${i}`}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className="text-white hover:text-[#c9a85c] transition-colors cursor-pointer"
+                  style={{ fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: '36px', lineHeight: '1' }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </>
+      );
+    };
+
+    // Section 1
+    const HeroSection = () => {
+      return (
+        <section id="section1" className="relative w-full h-[100vh] md:h-screen md:snap-section overflow-hidden bg-black flex flex-col justify-between z-10">
+          <video
+            autoPlay
+            muted
+            playsInline
+            loop
+            preload="metadata"
+            src="https://res.cloudinary.com/djffdbeme/video/upload/hero-sec-1-i6okzm.hevc_fouzpx.mp4"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              minWidth: '100%',
+              minHeight: '100%',
+              width: 'auto',
+              height: 'auto',
+              objectFit: 'cover',
+              objectPosition: 'center center',
+              zIndex: 0
+            }}
+          />
+          <div className="absolute inset-0 bg-black/35 z-[1] pointer-events-none"></div>
+
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center max-w-5xl mx-auto pt-20 md:pt-0">
+
+            <BlurText
+              text="Shashank Tiwari Cybersecurity • UI/UX •FRONTEND •IOT"
+              className="text-[clamp(32px,10vw,52px)] md:text-[clamp(36px,7vw,72px)] lg:text-[6rem] font-heading italic text-white leading-[0.82] max-w-4xl tracking-[-2px] md:tracking-[-4px]"
+              delayOffset={0.4}
+            />
+
+            <motion.p
+              initial={{ filter: 'blur(4px)', opacity: 0, y: 20 }}
+              animate={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.6, ease: "easeOut" }}
+              className="mt-7 text-sm md:text-lg text-white/80 max-w-2xl font-body font-light leading-tight"
+            >
+              MCA student building secure systems and<br className="hidden sm:block" />
+              beautiful interfaces one layer at a time.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.15, duration: 0.6, ease: "easeOut" }}
+              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-7 mt-9 w-full sm:w-auto"
+            >
+              <a href="#work" className="liquid-glass-strong rounded-full px-6 py-3 text-sm font-medium text-white flex items-center justify-center min-w-[140px] md:min-w-[160px] min-h-[44px]">
+                View My Work ↗
+              </a>
+              <a href="#" className="text-sm font-medium text-white hover:text-white/80 transition-colors flex items-center justify-center min-h-[44px]">
+                Download CV
+              </a>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.35, duration: 0.6, ease: "easeOut" }}
+            className="relative z-10 w-full flex flex-col items-center gap-3 pb-8 pt-4"
+          >
+            <div className="liquid-glass rounded-full px-[14px] py-[4px] md:px-3.5 md:py-1 text-[10px] md:text-xs text-white font-medium text-center">
+              Open to Internships & Freelance
+              Dehradun, Uttarakhand
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 w-full px-4 md:px-8 font-heading italic text-white text-[clamp(14px,4vw,20px)] md:text-2xl tracking-tight">
+              <span>Security</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>Networks</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>Python</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>C/C++</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>UI/UX</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>Frontend</span><span className="text-white/40 hidden md:inline">&middot;</span>
+              <span>Linux</span>
+            </div>
+          </motion.div>
+        </section>
+      );
+    };
+
+    // Section 2 - Stats & Video
+    const StatsSection = () => {
+      return (
+        <section id="section2" className="relative w-full h-[100vh] flex flex-col bg-black overflow-hidden z-20">
+          <style>{`
+            .hover-pill:hover {
+              border-color: rgba(201,168,92,0.5) !important;
+              box-shadow: 0 0 20px rgba(201,168,92,0.2) !important;
+              transform: translateY(-2px) !important;
+            }
+          `}</style>
+
+          {/* ZONE 1 — TOP */}
+          <div
+            className="flex flex-col items-center justify-center text-center relative z-10 shrink-0"
+            style={{ height: '20vh', minHeight: '110px', padding: '72px 24px 0' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              className="mb-[12px]"
+            >
+              <span style={{ fontFamily: 'Barlow, sans-serif', fontSize: '10px', letterSpacing: '0.25em', color: 'rgba(201,168,92,0.7)', textTransform: 'uppercase' }}>
+                CYBERSECURITY · NETWORKING · UI/UX DEVELOPER
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '10px 28px',
+                borderRadius: '9999px',
+                border: '1px solid rgba(201,168,92,0.4)',
+                background: 'rgba(201,168,92,0.06)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+              }}
+            >
+              <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px', fill: 'rgba(201,168,92,0.9)' }}>
+                <path d="M19 5h-2V3H7v2H5C3.9 5 3 5.9 3 7v1c0 2.55 1.92 4.63 4.39 4.94 C8.02 14.24 9.91 15.67 12 16v2H8v2h8v-2h-4 v-2c2.09-.33 3.98-1.76 4.61-3.06 C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z M5 8V7h2v3.82C5.84 10.4 5 9.3 5 8z M19 8c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+              </svg>
+              <span className="font-heading italic" style={{ fontSize: '24px', letterSpacing: '-0.02em', lineHeight: '1', color: 'rgba(201,168,92,1)' }}>
+                5× National Hackathon Finalist
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
+              style={{ marginTop: '10px', fontFamily: 'Barlow, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.35)', fontWeight: '300', letterSpacing: '0.05em' }}
+            >
+              Competing at national level across India
+            </motion.div>
+          </div>
+
+          {/* ZONE 2 — VIDEO */}
+          <div
+            className="relative overflow-hidden shrink-0"
+            style={{ height: '60vh', minHeight: '300px' }}
+          >
+            <video
+              src="https://res.cloudinary.com/djffdbeme/video/upload/IMG_9847_dbein7.mp4"
+              autoPlay
+              muted
+              playsInline
+              loop
+              preload="metadata"
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                minWidth: '100%',
+                minHeight: '100%',
+                width: 'auto',
+                height: 'auto',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                zIndex: 0
+              }}
+            />
+            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '80px', background: 'linear-gradient(to bottom, #000 0%, transparent 100%)', zIndex: 2, pointerEvents: 'none', width: '100%' }}></div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '80px', background: 'linear-gradient(to top, #000 0%, transparent 100%)', zIndex: 2, pointerEvents: 'none', width: '100%' }}></div>
+          </div>
+
+          {/* ZONE 3 — BOTTOM PILLS */}
+          <div
+            className="flex flex-col items-center justify-center relative z-10 shrink-0"
+            style={{ height: '20vh', minHeight: '110px', gap: '14px', background: '#000', padding: '0 24px' }}
+          >
+            <div
+              className="flex flex-row flex-wrap justify-center items-center"
+              style={{ gap: '10px' }}
+            >
+              {[
+                { text: "🏆  5× Finalist", delay: 0.1 },
+                { text: "🔐  Cybersecurity", delay: 0.2 },
+                { text: "🎨  UI/UX Developer", delay: 0.3 }
+              ].map((pill, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: pill.delay, ease: "easeOut" }}
+                  className="hover-pill"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '10px 22px',
+                    borderRadius: '9999px',
+                    background: 'rgba(255,255,255,0.03)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    fontFamily: 'Barlow, sans-serif',
+                    fontSize: '12px',
+                    letterSpacing: '0.08em',
+                    color: 'rgba(255,255,255,0.7)',
+                    whiteSpace: 'nowrap',
+                    transition: 'all 0.3s ease',
+                    cursor: 'default'
+                  }}
+                >
+                  {pill.text}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Scroll indicator */}
+            <div className="flex flex-col items-center" style={{ gap: '6px', marginTop: '6px' }}>
+              <div
+                style={{ width: '1px', height: '28px', background: 'linear-gradient(to bottom, transparent, rgba(201,168,92,0.5))' }}
+              ></div>
+              <span style={{ fontFamily: 'Barlow, sans-serif', fontSize: '9px', letterSpacing: '0.22em', color: 'rgba(201,168,92,0.4)', textTransform: 'uppercase' }}>SCROLL</span>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Section 3
+    const SkillsSection = () => {
+      const videoUrl = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4";
+      const skillCards = [
+        {
+          title: "Cybersecurity",
+          icon: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12c5.16-1.26 9-6.45 9-12V5l-9-4z",
+          tags: ["Firewalls", "Encryption", "Threat Analysis", "IDS/IPS"],
+          body: "Fundamentals of threat analysis, firewalls and encryption \u2014 securing systems from the ground up."
+        },
+        {
+          title: "Networking",
+          icon: "M17 8C8 10 5.9 16.17 3.82 20H5.71c.51-1.17 1.02-2.5 1.59-3h8.4c.57.5 1.08 1.83 1.59 3H19.18C17.1 16.17 15 10 6 8V7h11v1z",
+          tags: ["TCP/IP", "Subnetting", "Routing", "VLANs"],
+          body: "Deep knowledge of network topologies, subnetting and routing protocols across enterprise environments."
+        },
+        {
+          title: "UI/UX Design",
+          icon: "M11.99 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+          tags: ["Wireframing", "Prototyping", "Figma", "User Research"],
+          body: "Designing intuitive interfaces that balance aesthetics with usability and real user needs."
+        },
+        {
+          title: "Development",
+          icon: "M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z",
+          tags: ["Python", "C", "C++", "Linux", "Windows"],
+          body: "Systems programming and scripting across multiple platforms \u2014 from low-level C to Python automation."
+        },
+        {
+          title: "Frontend",
+          icon: "M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z",
+          tags: ["React", "HTML/CSS", "Tailwind", "JavaScript"],
+          body: "Building responsive, animated interfaces with modern frameworks and pixel-perfect attention to design detail."
+        },
+        {
+          title: "IoT Development",
+          icon: "M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m14-6h2m-2 6h2M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z",
+          tags: ["Arduino", "ESP32", "Sensors", "Automation", "IoT"],
+          body: "Building smart devices and automation projects using microcontrollers, sensors, and IoT technologies."
+        }
+      ];
+
+      const timelineItems = [
+        { year: "2024\u2013Present", degree: "Masters of Computer Application", school: "Graphic Era Hill University, Dehradun", badge: "Currently Pursuing" },
+        { year: "2021\u20132024", degree: "Bachelor of Computer Application", school: "Shri Guru Ram Rai University, Dehradun" },
+        { year: "2021", degree: "Senior Secondary \u2013 Class XII", school: "K.V. ITBP Gauchar, Uttarakhand" },
+        { year: "2018", degree: "High School \u2013 Class X", school: "K.V. ITBP Gauchar, Uttarakhand" }
+      ];
+
+      return (
+        <section id="section3" className="relative w-full min-h-screen md:snap-section overflow-hidden bg-black z-30">
+          <FadingVideo
+            src={videoUrl}
+            className="absolute inset-0 w-full h-full object-cover z-0"
+          />
+
+          <div className="relative z-10 px-4 md:px-8 lg:px-20 pt-[80px] pb-10 flex flex-col min-h-screen">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: "easeOut" }} className="mb-auto">
+              <div className="text-sm font-body text-white/80 mb-6">// Expertise & Background</div>
+              <h2 className="font-heading italic text-white text-3xl md:text-4xl lg:text-5xl leading-[0.9] tracking-[-3px]">
+                Built for<br />the Digital Age
+              </h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-10">
+              {skillCards.map((card, i) => (
+                <motion.div
+                  key={card.title + '-' + i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: "easeOut" }}
+                  className="liquid-glass rounded-[1.25rem] p-4 min-h-auto md:min-h-[200px] flex flex-col"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="w-8 h-8 liquid-glass rounded-[0.75rem] flex items-center justify-center shrink-0">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d={card.icon}></path>
+                      </svg>
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+                      {card.tags.map(tag => (
+                        <span key={tag} className="liquid-glass rounded-full px-2 py-0.5 text-[10px] text-white/90 whitespace-nowrap">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex-1 min-h-[16px]"></div>
+
+                  <div className="mt-4 md:mt-6">
+                    <h3 className="font-heading italic text-white text-xl md:text-2xl tracking-[-1px] leading-none">{card.title}</h3>
+                    <p className="mt-3 text-xs text-white/90 font-body font-light leading-snug max-w-[26ch]">{card.body}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <div id="education" className="mt-12 relative pl-[28px] md:pl-[40px] lg:pl-0">
+              <div className="absolute left-[14px] md:left-[20px] lg:left-0 top-[10px] bottom-[10px] w-[1px]" style={{ background: 'linear-gradient(to bottom, #c9a85c, rgba(201,168,92,0.05))' }}></div>
+
+              {timelineItems.map((item, i) => (
+                <motion.div
+                  key={item.year}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" }}
+                  className="relative pl-6 md:pl-10 mb-8 md:mb-8"
+                >
+                  <div className="absolute left-[-24px] md:left-[-28px] lg:left-[-4px] top-2.5 w-2 h-2 bg-amber-400 rounded-full" style={{ boxShadow: '0 0 12px rgba(201,168,92,0.6)' }}></div>
+                  <div className="text-[10px] md:text-xs tracking-[0.15em] text-amber-400 uppercase mb-2">{item.year}</div>
+                  <div className="font-heading italic text-white text-lg md:text-xl">{item.degree}</div>
+                  <div className="text-sm text-white/50 italic mt-1">{item.school}</div>
+                  {item.badge && <div className="liquid-glass rounded-full px-3 py-1 text-[11px] text-amber-300 mt-2 inline-flex">{item.badge}</div>}
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="mt-10 max-w-lg mx-auto lg:mx-0 liquid-glass rounded-[1.25rem] px-4 py-6 md:p-5 flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-3 md:gap-8 w-full"
+              style={{ border: '1px solid rgba(201,168,92,0.22)' }}
+            >
+              <div className="text-5xl">&#127941;</div>
+              <div className="flex flex-col items-center md:items-start">
+                <h4 className="font-heading italic text-white text-xl md:text-2xl">Cybersecurity Fundamentals</h4>
+                <div className="text-sm text-white/50 font-light mt-1">Level 1 &mdash; Certified</div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              id="contact"
+              className="mt-14 text-center"
+            >
+              <div className="text-xs tracking-[0.2em] uppercase text-white/40 mb-6">Get In Touch</div>
+              <a
+                href="mailto:shashanktiwari028@gmail.com"
+                className="font-heading italic text-[clamp(18px,6vw,36px)] md:text-6xl transition-colors break-all border-b border-[rgba(201,168,92,0.3)] hover:border-amber-400"
+                style={{ color: '#c9a85c' }}
+              >
+                shashanktiwari028@gmail.com
+              </a>
+              <div className="mt-8 md:mt-12 flex flex-col md:flex-row justify-center gap-4 md:gap-10 items-center text-xs text-white/40 tracking-[0.12em] uppercase">
+                <span className="hover:text-white/80 cursor-pointer transition-colors min-h-[44px] flex items-center justify-center">+91 74528 88556</span>
+                <span className="hidden md:inline">&middot;</span>
+                <span className="hover:text-white/80 cursor-pointer transition-colors min-h-[44px] flex items-center justify-center">Dehradun, India</span>
+                <span className="hidden md:inline">&middot;</span>
+                <span className="hover:text-white/80 cursor-pointer transition-colors min-h-[44px] flex items-center justify-center">Gmail</span>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      );
+    };
+
+    const App = () => {
+      return (
+        <div className="w-full min-h-screen">
+          <Navbar />
+          <HeroSection />
+          <StatsSection />
+          <SkillsSection />
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+  <!-- Audio element -->
+  <audio id="bgMusic" loop preload="auto"
+    src="https://res.cloudinary.com/djffdbeme/video/upload/v1778408843/bg-music.mp3_ij6lrd.mp3" style="display:none">
+  </audio>
+
+  <!-- Music button -->
+  <div id="musicBtn" style="
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201,168,92,0.4);
+  box-shadow: 0 0 24px rgba(201,168,92,0.35);
+  cursor: pointer;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+">
+    <!-- Sound ON icon (shown when playing) -->
+    <svg id="iconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+      stroke-linecap="round" style="display:none">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <!-- Sound OFF icon (shown when paused) -->
+    <svg id="iconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+      stroke-linecap="round" style="display:block">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      var audio = document.getElementById('bgMusic');
+      var btn = document.getElementById('musicBtn');
+      var iconOn = document.getElementById('iconOn');
+      var iconOff = document.getElementById('iconOff');
+      var playing = false;
+
+      if (!audio || !btn) return;
+
+      audio.volume = 0.18;
+
+      function setPlaying(state) {
+        playing = state;
+        if (state) {
+          iconOn.style.display = 'block';
+          iconOff.style.display = 'none';
+          btn.style.boxShadow =
+            '0 0 30px rgba(201,168,92,0.6)';
+          btn.style.borderColor =
+            'rgba(201,168,92,0.8)';
+        } else {
+          iconOn.style.display = 'none';
+          iconOff.style.display = 'block';
+          btn.style.boxShadow =
+            '0 0 24px rgba(201,168,92,0.35)';
+          btn.style.borderColor =
+            'rgba(201,168,92,0.4)';
+        }
+      }
+
+      // AUTOPLAY STRATEGY:
+      // Step 1: try silent autoplay first
+      // Step 2: unmute after 100ms (tricks browser)
+      // Step 3: fallback to first-interaction trigger
+
+      function tryAutoplay() {
+        audio.muted = true;
+        audio.volume = 0;
+        var p = audio.play();
+        if (p !== undefined) {
+          p.then(function () {
+            // Unmute gradually
+            setTimeout(function () {
+              audio.muted = false;
+              // Fade in volume
+              var vol = 0;
+              var fade = setInterval(function () {
+                vol += 0.01;
+                if (vol >= 0.18) {
+                  audio.volume = 0.18;
+                  clearInterval(fade);
+                } else {
+                  audio.volume = vol;
+                }
+              }, 80);
+              setPlaying(true);
+            }, 300);
+          }).catch(function () {
+            // Autoplay blocked, wait for interaction
+            setPlaying(false);
+            document.addEventListener(
+              'click', firstInteraction);
+            document.addEventListener(
+              'scroll', firstInteraction);
+            document.addEventListener(
+              'touchstart', firstInteraction);
+          });
+        }
+      }
+
+      function firstInteraction() {
+        if (!playing) {
+          audio.muted = false;
+          audio.volume = 0.18;
+          audio.play().then(function () {
+            setPlaying(true);
+          });
+        }
+        document.removeEventListener(
+          'click', firstInteraction);
+        document.removeEventListener(
+          'scroll', firstInteraction);
+        document.removeEventListener(
+          'touchstart', firstInteraction);
+      }
+
+      // Toggle on button click
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (playing) {
+          audio.pause();
+          setPlaying(false);
+        } else {
+          audio.muted = false;
+          audio.volume = 0.18;
+          audio.play().then(function () {
+            setPlaying(true);
+          });
+        }
+      });
+
+      // Hover effect
+      btn.addEventListener('mouseenter', function () {
+        btn.style.transform = 'scale(1.12)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = 'scale(1)';
+      });
+
+      // Start autoplay attempt
+      if (document.readyState === 'loading') {
+        document.addEventListener(
+          'DOMContentLoaded', tryAutoplay);
+      } else {
+        tryAutoplay();
+      }
+
+    })();
+  </script>
+</body>
+
+</html>
